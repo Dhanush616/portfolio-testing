@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V Dhanush - Portfolio</title>
+
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        
+        :root{
+            --bg: #ffffff;
+            --fg: #000000;
+            --muted: #6c757d;
+            --panel: #f2f2f2;
+            --dark: #000000;
+            --light: #ffffff;
+        }
+
+        html{scroll-behavior: smooth}
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+        }
+
+        
+        .navbar{background: var(--light) !important; border-bottom:1px solid #e6e6e6}
+        .navbar-brand{font-weight:700; font-size:1.4rem; color:var(--fg)!important}
+
+      
+        .hero-section{background: var(--dark); color:var(--light); padding:120px 20px 80px 20px; text-align:center}
+        .hero-name{font-size:3rem; font-weight:700; margin-bottom:10px}
+        .hero-role{font-size:1.3rem; color:#dcdcdc; margin-bottom:20px}
+        .hero-intro{max-width:700px; margin:0 auto 30px auto; color:#e6e6e6; font-size:1rem; line-height:1.7}
+
+        
+        .section-title{text-align:center; margin-bottom:10px; font-weight:700}
+        .section-subtitle{text-align:center; color:var(--muted); margin-bottom:40px}
+
+      
+        .about-section{padding:60px 0}
+        .profile-img{width:220px; height:220px; background:var(--panel); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto; border:3px solid var(--dark)}
+        .profile-img i{font-size:5rem; color:var(--muted)}
+        .about-text{text-align:justify; line-height:1.8; color:var(--fg)}
+        .badge-custom{background:var(--dark); color:var(--light); padding:8px 15px; border-radius:20px; font-size:0.85rem; margin:3px; display:inline-block}
+
+        .skills-section{background:var(--bg); padding:60px 0}
+        .skill-item{margin-bottom:20px}
+        .skill-label{display:flex; justify-content:space-between; margin-bottom:5px; font-weight:600; font-size:0.95rem}
+        .skill-badge-simple{background:var(--light); border:1px solid #dedede; padding:6px 14px; border-radius:20px; font-size:0.9rem; margin:4px; display:inline-block; color:var(--fg)}
+        .progress-bar{background:var(--dark) !important}
+
+        
+        .projects-section{padding:60px 0}
+        .project-card{border:1px solid #e6e6e6; border-radius:10px; overflow:hidden; transition:box-shadow .2s; height:100%}
+        .project-card:hover{box-shadow:0 5px 15px rgba(0,0,0,0.08)}
+        .project-img-placeholder{height:180px; background:var(--panel); display:flex; align-items:center; justify-content:center}
+        .project-img-placeholder i{font-size:3rem; color:var(--muted)}
+        .project-body{padding:20px}
+        .project-title{font-weight:700; font-size:1.1rem; margin-bottom:10px}
+        .tech-badge{background:var(--panel); color:var(--fg); padding:3px 10px; border-radius:15px; font-size:0.75rem; font-weight:600; margin:2px; display:inline-block}
+        .project-desc{font-size:0.92rem; color:var(--muted); margin-top:12px; margin-bottom:15px; line-height:1.6}
+
+       
+        .contact-section{background:var(--bg); padding:60px 0}
+        .contact-card{background:var(--light); border:1px solid #e6e6e6; border-radius:10px; padding:25px; text-align:center; height:100%}
+        .contact-card i{font-size:2rem; color:var(--dark); margin-bottom:10px}
+        .contact-card a{color:var(--fg); text-decoration:none}
+        .contact-form-box{background:var(--light); border:1px solid #e6e6e6; border-radius:10px; padding:30px}
+
+        .footer{background:var(--dark); color:#dcdcdc; text-align:center; padding:30px 0}
+        .footer a{color:#dcdcdc; font-size:1.3rem; margin:0 10px; text-decoration:none}
+        .footer a:hover{color:#ffffff}
+
+      
+        .btn-info, .btn-dark, .btn-outline-primary, .btn-outline-light{background:var(--dark); color:var(--light); border-color:var(--dark)}
+        .btn-outline-light{background:transparent; color:var(--dark); border:1px solid #000}
+        /* Ensure outline-light is visible on dark hero background */
+        .hero-section .btn-outline-light{color:var(--light) !important; border-color:var(--light) !important; background:transparent !important}
+        /* On hover/focus/active, make the hero button white with black text */
+        .hero-section .btn-outline-light:hover,
+        .hero-section .btn-outline-light:focus,
+        .hero-section .btn-outline-light:active{
+            background: var(--light) !important;
+            color: var(--dark) !important;
+            border-color: var(--light) !important;
+            text-decoration: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+    <!-- Removed global base target to keep internal anchors on-page -->
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">V Dhanush</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="container">
+            <p class="text-secondary fw-bold text-uppercase mb-2" style="letter-spacing: 2px;">Hello, I am</p>
+            <h1 class="hero-name">V Dhanush</h1>
+            <p class="hero-role">Aspiring Full-Stack Developer</p>
+            <p class="hero-intro">
+                Results-driven Information Science student with experience building applications to solve real-world problems. 
+                Collaborated with Samsung engineers under the PRISM program to deliver industry-standard technical solutions.
+            </p>
+            <a href="#projects" class="btn btn-info btn-lg me-2 mb-2">View My Work</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg mb-2">Contact Me</a>
+        </div>
+    </section>
+>
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Get to know me better</p>
+
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 mb-md-0">
+                    <div class="profile-img">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <p class="about-text">
+                        I am currently pursuing my B.E. in Information Science & Engineering at Cambridge Institute of Technology, 
+                        Bangalore (2023–Present) with a current CGPA of 9.3. I have hands-on industry experience as a Web Developer 
+                        at Lowe's India and have collaborated with Samsung engineers as an Industry Collaborator under the Samsung 
+                        PRISM program, working on Unity-to-Godot shader conversion. I am passionate about full-stack development, 
+                        desktop applications, and solving complex problems through code. I have also solved 150+ problems on LeetCode 
+                        and serve as a Student Mentor, facilitating peer learning and delivering technical presentations within the ISE department.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge-custom"><i class="bi bi-mortarboard-fill me-1"></i>CGPA: 9.3</span>
+                        <span class="badge-custom"><i class="bi bi-code-slash me-1"></i>150+ LeetCode Problems</span>
+                        <span class="badge-custom"><i class="bi bi-people-fill me-1"></i>Student Mentor</span>
+                        <span class="badge-custom"><i class="bi bi-briefcase-fill me-1"></i>Samsung PRISM Collaborator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="skills-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">Technologies and tools I work with</p>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>JavaScript</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-info" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>React.js</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-primary" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>Python</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-success" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>Node.js</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-warning" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>HTML5 / CSS3</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-danger" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>SQL</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-secondary" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <h5 class="mb-3 fw-bold">Also Familiar With</h5>
+                <span class="skill-badge-simple">Java</span>
+                <span class="skill-badge-simple">Python</span>
+                <span class="skill-badge-simple">C</span>
+                <span class="skill-badge-simple">Electron</span>
+                <span class="skill-badge-simple">Express.js</span>
+                <span class="skill-badge-simple">REST APIs</span>
+                <span class="skill-badge-simple">Git / GitHub</span>
+                <span class="skill-badge-simple">MySQL</span>
+                <span class="skill-badge-simple">MongoDB</span>
+                <span class="skill-badge-simple">Linux CLI</span>
+                <span class="skill-badge-simple">VS Code</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">A showcase of my recent work</p>
+
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <i class="bi bi-grid-3x3"></i>
+                        </div>
+                        <div class="project-body">
+                            <h5 class="project-title">Aris — Chess Analyzer</h5>
+                            <div>
+                                <span class="tech-badge">Electron</span>
+                                <span class="tech-badge">React.js</span>
+                                <span class="tech-badge">Chess.js</span>
+                                <span class="tech-badge">Stockfish</span>
+                            </div>
+                            <p class="project-desc">
+                                Developed a cross-platform desktop application using Electron for high-performance chess analysis. 
+                                Integrated the Stockfish engine to display a real-time evaluation bar and suggest the top 5 best lines per position. 
+                                Built an interactive UI with React Chess and Chess.js for seamless move validation, board state management, 
+                                and next-best-move highlighting.
+                            </p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <div class="project-body">
+                            <h5 class="project-title">Paradosis (Meraki)</h5>
+                            <div>
+                                <span class="tech-badge">React.js</span>
+                                <span class="tech-badge">Digital Will</span>
+                                <span class="tech-badge">Security</span>
+                            </div>
+                            <p class="project-desc">
+                                Engineered a secure platform for managing property details and digital wills. 
+                                Automated a beneficiary notification system that securely transmits asset allocation details upon verification.
+                            </p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <i class="bi bi-airplane"></i>
+                        </div>
+                        <div class="project-body">
+                            <h5 class="project-title">Enterprise Flight Management</h5>
+                            <div>
+                                <span class="tech-badge">React.js</span>
+                                <span class="tech-badge">Express.js</span>
+                                <span class="tech-badge">MySQL</span>
+                            </div>
+                            <p class="project-desc">
+                                Architected a full-stack booking system with a MySQL relational schema for managing flights, users, and transactions. 
+                                Built a user portal with flight search, seat selection, and booking, alongside an admin dashboard for airline management, 
+                                route configuration, real-time booking oversight, and role-based access control.
+                            </p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+             
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <div class="project-body">
+                            <h5 class="project-title">U2G — Shader Converter</h5>
+                            <div>
+                                <span class="tech-badge">Godot Engine</span>
+                                <span class="tech-badge">GDScript</span>
+                                <span class="tech-badge">HLSL</span>
+                                <span class="tech-badge">LLM APIs</span>
+                            </div>
+                            <p class="project-desc">
+                                Created a native Godot plugin suite that converts Unity HLSL shaders, including Built-In, URP, and HDRP variants, 
+                                into Godot Shader Language. Designed a shader-analysis workflow that assigns complexity scores and organizes source files 
+                                to reduce compilation issues during asset migration. Connected an LLM service to handle difficult translation cases 
+                                and structured the tooling as an extensible framework with internal APIs.
+                            </p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <div class="project-body">
+                            <h5 class="project-title">F1-Mapfeed</h5>
+                            <div>
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">FastF1</span>
+                                <span class="tech-badge">Pandas</span>
+                            </div>
+                            <p class="project-desc">
+                                Built a web application to visualize historical F1 race map feeds and detailed car telemetry data. 
+                                Streamed and parsed multi-channel telemetry including speed, braking, throttle, and tyre temperature using FastF1 and Pandas. 
+                                Created interactive track-map overlays and telemetry views for race-by-race performance analysis.
+                            </p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <p class="section-subtitle">Let's connect and collaborate</p>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <i class="bi bi-envelope-fill"></i>
+                        <p class="fw-bold mb-1">Email</p>
+                        <a href="mailto:vetukuridhanush@gmail.com">vetukuridhanush@gmail.com</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <i class="bi bi-telephone-fill"></i>
+                        <p class="fw-bold mb-1">Phone</p>
+                        <a href="tel:+918073634872">+91 80736 34872</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <i class="bi bi-linkedin"></i>
+                        <p class="fw-bold mb-1">LinkedIn</p>
+                        <a href="https://linkedin.com/in/v-dhanush31" target="_blank">v-dhanush31</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <i class="bi bi-github"></i>
+                        <p class="fw-bold mb-1">GitHub</p>
+                        <a href="https://github.com/Dhanush616" target="_blank">Dhanush616</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form-box">
+                        <h4 class="text-center mb-4 fw-bold">Send a Message</h4>
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold">Your Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">Your Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label fw-semibold">Your Message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-dark px-5">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <footer class="footer">
+        <div class="container">
+            <div class="mb-3">
+                <a href="https://linkedin.com/in/v-dhanush31" target="_blank"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/Dhanush616" target="_blank"><i class="bi bi-github"></i></a>
+                <a href="mailto:vetukuridhanush@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+            
+        </div>
+    </footer>
+
+
+    <script>
+        // Simple greeting alert
+        alert("Hi");
+    </script>
+
+</body>
+</html>
